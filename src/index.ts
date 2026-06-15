@@ -1,14 +1,16 @@
 import Fastify from 'fastify';
+import { apiRoutes } from './routes/apiRoutes.js';
 
 const app = Fastify();
 
-app.get('/', async() => {
-  return { message: 'Hello, World!' };
-});
+const start = async() => {
+    await apiRoutes(app);
+    await app.listen({ port: 3000 }, (err) => {
+        if (err) {
+            console.error(err);
+            process.exit(1);
+        }
+    });
+}
 
-app.listen({ port: 3000 }, (err) => {
-  if (err) {
-    console.error(err);
-    process.exit(1);
-  }
-});
+start();
