@@ -25,7 +25,6 @@ export const encodeController = async (
   const shortCode = await saveUrl(parsed.toString());
 
   return res.code(201).send({
-    shortCode,
     shortUrl: `${req.protocol}://${req.host}/${shortCode}`,
   });
 };

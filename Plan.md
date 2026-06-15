@@ -9,7 +9,7 @@
 
 **Encode:**
 ```
-Long URL -> Store URL -> Generate Base62 encoding of counter starting 62^5 -> Return short URL
+Long URL -> generate random string hash with nanoid -> Store URL -> Return short URL
 ```    
 
 ## Decoding
@@ -25,5 +25,5 @@ Long URL -> Store URL -> Generate Base62 encoding of counter starting 62^5 -> Re
 
 **Decode:**
 ```
-Short URL -> Base62 conversion (3d7 -> 12345) -> Read Store urls[12345] -> long URL
+Short URL -> Read Store urls[hash] -> long URL
 ``` 
