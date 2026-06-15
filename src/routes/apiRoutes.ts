@@ -4,7 +4,7 @@ import { decodeController } from "../controllers/decodeController.js";
 
 export const apiRoutes = (app: FastifyInstance) => {
     
-    app.get<{Params: {longUrl: String}}>('/encode/:longUrl', {handler: encodeController});
+    app.post('/encode', encodeController);
     app.get<{Params: {shortUrl: String}}>('/decode/:shortUrl', {handler: decodeController});
     
 };
