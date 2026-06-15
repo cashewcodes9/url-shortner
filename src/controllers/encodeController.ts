@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import { saveUrl } from "../utils/storeUrl.js";
+import { saveUrl } from "../store/storeUrl.js";
 
 interface EncodeBody {
   longUrl?: string;
@@ -7,7 +7,7 @@ interface EncodeBody {
 
 export const encodeController = async (
   req: FastifyRequest<{ Body: EncodeBody }>,
-  res: FastifyReply
+  res: FastifyReply,
 ) => {
   const { longUrl } = req.body ?? {};
 

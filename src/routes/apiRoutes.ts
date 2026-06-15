@@ -3,8 +3,6 @@ import { encodeController } from "../controllers/encodeController.js";
 import { decodeController } from "../controllers/decodeController.js";
 
 export const apiRoutes = (app: FastifyInstance) => {
-    
-    app.post('/encode', encodeController);
-    app.post('/decode', decodeController);
-    
+  app.post("/encode", encodeController);
+  app.post("/decode", decodeController);
 };
