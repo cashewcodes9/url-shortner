@@ -1,15 +1,31 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import { encodeBase62 } from "../utils/base62.js";
+import { saveUrl } from "../utils/storeUrl.js";
 
 interface EncodeBody {
-    longUrl: string;
+  longUrl?: string;
 }
 
-export const encodeController = (req: FastifyRequest<{ Body: EncodeBody }>, res: FastifyReply) => {
-    const params = req.body;
+export const encodeController = async (
+  req: FastifyRequest<{ Body: EncodeBody }>,
+  res: FastifyReply
+) => {
+  const { longUrl } = req.body ?? {};
 
-    const id = saveUrl(params.longUrl);
-    const shortCode = encodeBase62(id);
+  if (!longUrl || longUrl.trim() === "") {
+    return res.code(400).send({ error: "The 'longUrl' field is required." });
+  }
 
-    //return {hello: 'encode => ' + params.longUrl};
-}
+  let parsed: URL;
+  try {
+    parsed = new URL(longUrl);
+  } catch {
+    return res.code(400).send({ error: "The 'longUrl' field is not a valid URL." });
+  }
+
+  const shortCode = await saveUrl(parsed.toString());
+
+  return res.code(201).send({
+    shortCode,
+    shortUrl: `${req.protocol}://${req.host}/${shortCode}`,
+  });
+};
