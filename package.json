@@ -1,0 +1,20 @@
+{
+  "name": "the-shortest-url-bgfcst",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "repository": "http://finn-gmbh-iqrori@git.codesubmit.io/finn-gmbh/the-shortest-url-bgfcst",
+  "author": "Rohit Paudel <cashewcodes9@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "ts-node src/index"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "fastify": "^5.8.5"
+  }
+}
