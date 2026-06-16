@@ -1,14 +1,15 @@
-import type { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest, RouteHandler } from "fastify";
 import { saveUrl } from "../store/storeUrl.js";
+import type { EncodeReply } from "../schemas/encode.schema.js";
 
 interface EncodeBody {
   longUrl?: string;
 }
 
-export const encodeController = async (
-  req: FastifyRequest<{ Body: EncodeBody }>,
-  res: FastifyReply,
-) => {
+export const encodeController: RouteHandler<{
+  Body: EncodeBody;
+  Reply: EncodeReply;
+}> = async (req, res) => {
   const { longUrl } = req.body ?? {};
 
   if (!longUrl || longUrl.trim() === "") {

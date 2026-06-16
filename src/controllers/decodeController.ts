@@ -1,14 +1,15 @@
-import type { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest, RouteHandler } from "fastify";
 import { getUrl, isValidCode } from "../store/storeUrl.js";
+import type { DecodeReply } from "../schemas/decode.schema.js";
 
 interface DecodeParams {
   shortUrl: string;
 }
 
-export const decodeController = async (
-  req: FastifyRequest<{ Params: DecodeParams }>,
-  res: FastifyReply,
-) => {
+export const decodeController: RouteHandler<{
+  Params: DecodeParams;
+  Reply: DecodeReply;
+}> = async (req, res) => {
   const { shortUrl } = req.params;
 
   if (!isValidCode(shortUrl)) {

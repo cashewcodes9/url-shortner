@@ -2,7 +2,7 @@ import Fastify from "fastify";
 import { apiRoutes } from "./routes/apiRoutes.js";
 import { initStore } from "./store/storeUrl.js";
 
-const app = Fastify();
+const app = Fastify({ logger: true });
 
 const start = async () => {
   await initStore(); // load persisted URLs FIRST
