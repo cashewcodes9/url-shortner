@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest, RouteHandler } from "fastify";
-import { getUrl, isValidCode } from "../store/storeUrl.js";
+import { getUrl, isValidCode } from "../modules/storeUrl.js";
 import type { DecodeReply } from "../schemas/decode.schema.js";
 
 interface DecodeParams {

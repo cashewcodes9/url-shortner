@@ -1,12 +1,8 @@
-import Fastify from "fastify";
-import { apiRoutes } from "./routes/apiRoutes.js";
-import { initStore } from "./store/storeUrl.js";
-
-const app = Fastify({ logger: true });
+// src/index.ts
+import { buildApp } from "./app.js";
 
 const start = async () => {
-  await initStore(); // load persisted URLs FIRST
-  apiRoutes(app);
+  const app = await buildApp({ logger: true });
   await app.listen({ port: 3000 });
 };
 

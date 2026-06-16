@@ -6,12 +6,16 @@
   "author": "Rohit Paudel <cashewcodes9@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "start": "tsx src/index",
-    "dev": "tsx watch src/index",
+    "start": "tsx --env-file=.env src/index",
+    "dev": "tsx watch --env-file=.env src/index",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "type": "module",
   "devDependencies": {
