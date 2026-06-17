@@ -46,8 +46,6 @@ function persist(): Promise<void> {
   return writeChain;
 }
 
-
-
 export async function saveUrl(longUrl: string): Promise<string> {
   // Retry on the (very rare) collision until we land on an unused code.
   let code = randomCode();

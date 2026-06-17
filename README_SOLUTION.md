@@ -41,11 +41,11 @@ cp .env.example .env
 
 Available variables (all optional — defaults work out of the box):
 
-| Variable    | Default              | Description                        |
-|-------------|----------------------|------------------------------------|
-| `PORT`      | `3000`               | Port the server listens on         |
-| `HOST`      | `127.0.0.1`            | Host the server binds to           |
-| `DATA_FILE` | `./data/urls.json`   | Path to the local persistence file |
+| Variable    | Default            | Description                        |
+| ----------- | ------------------ | ---------------------------------- |
+| `PORT`      | `3000`             | Port the server listens on         |
+| `HOST`      | `127.0.0.1`        | Host the server binds to           |
+| `DATA_FILE` | `./data/urls.json` | Path to the local persistence file |
 
 ---
 
@@ -86,9 +86,9 @@ Encodes a long URL into a short code.
 
 **Responses:**
 
-| Status | Description                                      |
-|--------|--------------------------------------------------|
-| `201`  | Successfully created — returns the short URL     |
+| Status | Description                                        |
+| ------ | -------------------------------------------------- |
+| `201`  | Successfully created — returns the short URL       |
 | `400`  | Missing, empty, or invalid URL / unexpected fields |
 
 **201 response body:**
@@ -119,11 +119,11 @@ Decodes a short code back to the original URL.
 
 **Responses:**
 
-| Status | Description                                               |
-|--------|-----------------------------------------------------------|
-| `200`  | Successfully decoded — returns the original URL           |
-| `400`  | Malformed code (wrong length or invalid characters)       |
-| `404`  | Well-formed code that was never issued                    |
+| Status | Description                                         |
+| ------ | --------------------------------------------------- |
+| `200`  | Successfully decoded — returns the original URL     |
+| `400`  | Malformed code (wrong length or invalid characters) |
+| `404`  | Well-formed code that was never issued              |
 
 **200 response body:**
 
@@ -165,11 +165,11 @@ yarn test:watch
 
 The test suite has three layers:
 
-| Layer         | Location                         | Tool           | Description                                              |
-|---------------|----------------------------------|----------------|----------------------------------------------------------|
-| Unit          | `tests/unit/`                    | Vitest         | Store logic in isolation — save, lookup, persistence     |
-| Integration   | `tests/integration/`             | app.inject()   | Full route pipeline without a real socket                |
-| E2E           | `tests/e2e/`                     | fetch           | Round-trip over a real HTTP port                         |
+| Layer       | Location             | Tool         | Description                                          |
+| ----------- | -------------------- | ------------ | ---------------------------------------------------- |
+| Unit        | `tests/unit/`        | Vitest       | Store logic in isolation — save, lookup, persistence |
+| Integration | `tests/integration/` | app.inject() | Full route pipeline without a real socket            |
+| E2E         | `tests/e2e/`         | fetch        | Round-trip over a real HTTP port                     |
 
 Each test suite runs against an isolated temporary data file so the real `./data/urls.json` is never touched.
 
@@ -223,16 +223,16 @@ tests/
 
 ## Available Scripts
 
-| Script               | Description                                  |
-|----------------------|----------------------------------------------|
-| `yarn dev`           | Start in watch mode (tsx)                    |
-| `yarn build`         | Compile TypeScript to `dist/`                |
-| `yarn prod`          | Run compiled output with node                |
-| `yarn test`          | Run all tests (unit + integration + E2E)     |
-| `yarn test:coverage` | Run tests with coverage report               |
-| `yarn test:watch`    | Run tests in watch mode                      |
-| `yarn lint`          | Run ESLint                                   |
-| `yarn lint:fix`      | Run ESLint with auto-fix                     |
-| `yarn format`        | Format all files with Prettier               |
-| `yarn format:check`  | Check formatting without writing             |
-| `yarn typecheck`     | Type-check without emitting files            |
+| Script               | Description                              |
+| -------------------- | ---------------------------------------- |
+| `yarn dev`           | Start in watch mode (tsx)                |
+| `yarn build`         | Compile TypeScript to `dist/`            |
+| `yarn prod`          | Run compiled output with node            |
+| `yarn test`          | Run all tests (unit + integration + E2E) |
+| `yarn test:coverage` | Run tests with coverage report           |
+| `yarn test:watch`    | Run tests in watch mode                  |
+| `yarn lint`          | Run ESLint                               |
+| `yarn lint:fix`      | Run ESLint with auto-fix                 |
+| `yarn format`        | Format all files with Prettier           |
+| `yarn format:check`  | Check formatting without writing         |
+| `yarn typecheck`     | Type-check without emitting files        |

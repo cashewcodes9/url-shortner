@@ -1,4 +1,3 @@
-// tests/e2e/shortener.e2e.test.ts
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

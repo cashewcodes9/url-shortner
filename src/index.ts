@@ -1,4 +1,3 @@
-// src/index.ts
 import { buildApp } from "./app.js";
 
 const start = async () => {
