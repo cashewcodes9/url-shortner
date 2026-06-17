@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest, RouteHandler } from "fastify";
-import { saveUrl } from "../modules/storeUrl.js";
+import { saveUrl } from "../services/storeUrl.js";
 import type { EncodeReply } from "../schemas/encode.schema.js";
 
 interface EncodeBody {

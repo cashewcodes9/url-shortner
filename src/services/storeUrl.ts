@@ -2,9 +2,7 @@
 import { readFile, writeFile, rename, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import { customAlphabet } from "nanoid";
-
-export const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-export const CODE_LENGTH = 6; // 62^6 ≈ 56.8 billion possible codes
+import { ALPHABET, CODE_LENGTH } from "./helpers.js";
 
 const DATA_FILE = process.env.DATA_FILE ?? "./data/urls.json";
 
@@ -48,11 +46,7 @@ function persist(): Promise<void> {
   return writeChain;
 }
 
-// Used by the decode controller to tell a malformed code (400) from a
-// well-formed but unknown one (404).
-export function isValidCode(code: string): boolean {
-  return code.length === CODE_LENGTH && [...code].every((c) => ALPHABET.includes(c));
-}
+
 
 export async function saveUrl(longUrl: string): Promise<string> {
   // Retry on the (very rare) collision until we land on an unused code.

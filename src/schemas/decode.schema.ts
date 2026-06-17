@@ -1,5 +1,5 @@
 import type { FromSchema } from "json-schema-to-ts";
-import { CODE_LENGTH } from "../modules/storeUrl.js";
+import { CODE_LENGTH } from "../services/helpers.js";
 
 const codePattern = `^[0-9A-Za-z]{${CODE_LENGTH}}$`;
 
