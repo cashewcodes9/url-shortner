@@ -5,6 +5,14 @@ import { buildTestApp, codeOf } from "../helpers/buildTestApp.js";
 let app: FastifyInstance;
 let cleanup: () => Promise<void>;
 
+interface DecodeResponse {
+  longUrl: string;
+}
+
+interface EncodeResponse {
+  shortUrl: string;
+}
+
 beforeAll(async () => {
   ({ app, cleanup } = await buildTestApp());
 });
@@ -22,11 +30,13 @@ describe("GET /decode/:shortUrl", () => {
       url: "/encode",
       payload: { longUrl: original },
     });
-    const code = codeOf(encodeRes.json().shortUrl);
+    const { shortUrl } = encodeRes.json<EncodeResponse>();
+    const code = codeOf(shortUrl);
 
     const res = await app.inject({ method: "GET", url: `/decode/${code}` });
     expect(res.statusCode).toBe(200);
-    expect(res.json().longUrl).toBe(original);
+    const body = res.json<DecodeResponse>();
+    expect(body.longUrl).toBe(original);
   });
 
   it("returns not found for a well formed code that was never created", async () => {

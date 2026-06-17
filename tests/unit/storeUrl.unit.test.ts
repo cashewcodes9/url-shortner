@@ -10,6 +10,10 @@ process.env.DATA_FILE = DATA_FILE;
 
 const { initStore, saveUrl, getUrl } = await import("../../src/services/storeUrl.js");
 
+interface StoreData {
+  urls: Record<string, string>;
+}
+
 beforeAll(async () => {
   await initStore(); // first run: no file yet, store starts empty
 });
@@ -48,7 +52,7 @@ describe("storeUrl", () => {
     const code = await saveUrl(url);
 
     // the mapping is written to the data file
-    const onDisk = JSON.parse(await readFile(DATA_FILE, "utf8"));
+    const onDisk = JSON.parse(await readFile(DATA_FILE, "utf8")) as unknown as StoreData;
     expect(onDisk.urls[code]).toBe(url);
 
     // and a fresh load still resolves it

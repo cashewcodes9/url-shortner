@@ -1,4 +1,4 @@
-import type { FastifyReply, FastifyRequest, RouteHandler } from "fastify";
+import type { RouteHandler } from "fastify";
 import { getUrl } from "../services/storeUrl.js";
 import type { DecodeReply } from "../schemas/decode.schema.js";
 import { isValidCode } from "../services/helpers.js";

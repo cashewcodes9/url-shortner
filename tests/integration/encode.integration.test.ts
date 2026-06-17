@@ -5,6 +5,10 @@ import { buildTestApp, codeOf } from "../helpers/buildTestApp.js";
 let app: FastifyInstance;
 let cleanup: () => Promise<void>;
 
+interface EncodeResponse {
+  shortUrl: string;
+}
+
 beforeAll(async () => {
   ({ app, cleanup } = await buildTestApp());
 });
@@ -22,7 +26,7 @@ describe("POST /encode", () => {
     });
 
     expect(res.statusCode).toBe(201);
-    const body = res.json();
+    const body = res.json<EncodeResponse>();
     expect(typeof body.shortUrl).toBe("string");
     expect(codeOf(body.shortUrl)).toMatch(/^[0-9A-Za-z]{6}$/);
   });

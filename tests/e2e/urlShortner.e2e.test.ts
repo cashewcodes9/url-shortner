@@ -14,6 +14,14 @@ process.env.DATA_FILE = TMP_DATA;
 let app: FastifyInstance;
 let baseUrl: string;
 
+interface EncodeResponse {
+  shortUrl: string;
+}
+
+interface DecodeResponse {
+  longUrl: string;
+}
+
 beforeAll(async () => {
   const { buildApp } = await import("../../src/app.js"); // dynamic: after env set
   app = await buildApp({ logger: false });
@@ -37,7 +45,7 @@ describe("URL shortener — E2E", () => {
     const res = await postEncode("https://example.com/some/long/path");
     expect(res.status).toBe(201);
 
-    const body = await res.json();
+    const body = (await res.json()) as unknown as EncodeResponse;
     expect(typeof body.shortUrl).toBe("string");
     expect(codeOf(body.shortUrl)).toMatch(/^[0-9A-Za-z]{6}$/);
   });
@@ -45,11 +53,11 @@ describe("URL shortener — E2E", () => {
   it(" encodes a URL and decodes it to return the original URL", async () => {
     const original = "https://example.com/round-trip";
 
-    const { shortUrl } = await (await postEncode(original)).json();
+    const { shortUrl } = (await (await postEncode(original)).json()) as unknown as EncodeResponse;
     const res = await fetch(`${baseUrl}/decode/${codeOf(shortUrl)}`);
 
     expect(res.status).toBe(200);
-    const { longUrl } = await res.json();
+    const { longUrl } = (await res.json()) as unknown as DecodeResponse;
     expect(longUrl).toBe(original);
   });
 
