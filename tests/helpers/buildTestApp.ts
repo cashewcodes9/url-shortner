@@ -1,19 +1,15 @@
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { randomUUID } from "node:crypto";
-import { rm } from "node:fs/promises";
 import type { FastifyInstance } from "fastify";
+import { resetDb } from "./resetDb.js";
 
 export interface TestContext {
   app: FastifyInstance;
   cleanup: () => Promise<void>;
 }
 
-// Builds the app against an isolated, throwaway data file.
-// Call once per test file (in beforeAll) — each file gets its own clean store.
+// Builds the app against the shared test database, truncated first so each
+// test file starts clean. Call once per test file (in beforeAll).
 export async function buildTestApp(): Promise<TestContext> {
-  const dataFile = join(tmpdir(), `urls-test-${randomUUID()}.json`);
-  process.env.DATA_FILE = dataFile; // must be set BEFORE importing the app
+  await resetDb();
 
   const { buildApp } = await import("../../src/app.js");
   const app = await buildApp({ logger: false });
@@ -21,7 +17,6 @@ export async function buildTestApp(): Promise<TestContext> {
 
   const cleanup = async () => {
     await app.close();
-    await rm(dataFile, { force: true });
   };
 
   return { app, cleanup };

@@ -25,5 +25,14 @@ export default tseslint.config(
     files: ["**/*.js", "**/*.mjs"],
     extends: [tseslint.configs.disableTypeChecked],
   },
+  {
+    // `expect(mock.someMethod).toHaveBeenCalled...()` passes a bare method
+    // reference by design in vitest/mock-extended assertions — not an actual
+    // unbound-`this` bug, so the rule is a false positive here.
+    files: ["tests/**/*.ts"],
+    rules: {
+      "@typescript-eslint/unbound-method": "off",
+    },
+  },
   prettier, // MUST be last — switches off any rules that fight with Prettier
 );

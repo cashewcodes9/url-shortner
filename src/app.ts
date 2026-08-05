@@ -1,13 +1,19 @@
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from "fastify";
 import { apiRoutes } from "./routes/apiRoutes.js";
-import { initStore } from "./services/storeUrl.js";
+import { prisma } from "./db/prismaClient.js";
 
 export async function buildApp(opts: FastifyServerOptions = {}): Promise<FastifyInstance> {
   const app = Fastify({
     ...opts,
     ajv: { customOptions: { removeAdditional: false } },
   });
-  await initStore();
+
+  await prisma.$connect(); // fail fast on startup instead of surfacing on first request
+
+  app.addHook("onClose", async () => {
+    await prisma.$disconnect();
+  });
+
   apiRoutes(app);
   return app;
 }

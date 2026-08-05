@@ -1,5 +1,5 @@
 import type { RouteHandler } from "fastify";
-import { getUrl } from "../services/storeUrl.js";
+import { urlRepository } from "../repositories/urlRepository.js";
 import type { DecodeReply } from "../schemas/decode.schema.js";
 import { isValidCode } from "../services/helpers.js";
 
@@ -17,7 +17,7 @@ export const decodeController: RouteHandler<{
     return res.code(400).send({ error: "Malformed short code." });
   }
 
-  const longUrl = getUrl(shortUrl);
+  const longUrl = await urlRepository.find(shortUrl);
 
   if (!longUrl) {
     return res.code(404).send({ error: "Short code was never issued." });

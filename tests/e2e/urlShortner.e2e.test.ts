@@ -1,14 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { rm } from "node:fs/promises";
 import type { FastifyInstance } from "fastify";
 import { codeOf } from "../helpers/buildTestApp.js";
-
-// Point the store at a throwaway file BEFORE the app is imported, so the
-// real ./data/urls.json is never touched.
-const TMP_DATA = join(tmpdir(), `urls-e2e-${Date.now()}.json`);
-process.env.DATA_FILE = TMP_DATA;
+import { resetDb } from "../helpers/resetDb.js";
 
 let app: FastifyInstance;
 let baseUrl: string;
@@ -22,14 +15,14 @@ interface DecodeResponse {
 }
 
 beforeAll(async () => {
-  const { buildApp } = await import("../../src/app.js"); // dynamic: after env set
+  await resetDb();
+  const { buildApp } = await import("../../src/app.js");
   app = await buildApp({ logger: false });
   baseUrl = await app.listen({ port: 0, host: "127.0.0.1" }); // OS-assigned port
 });
 
 afterAll(async () => {
   await app.close();
-  await rm(TMP_DATA, { force: true });
 });
 
 const postEncode = (longUrl: unknown) =>

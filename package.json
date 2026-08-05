@@ -2,7 +2,7 @@
   "name": "the-shortest-url-bgfcst",
   "version": "1.0.0",
   "main": "index.ts",
-  "repository": "http://finn-gmbh-iqrori@git.codesubmit.io/finn-gmbh/the-shortest-url-bgfcst",
+  "repository": "https://github.com/cashewcodes9/url-shortner",
   "author": "Rohit Paudel <cashewcodes9@gmail.com>",
   "license": "MIT",
   "scripts": {
@@ -10,6 +10,13 @@
     "dev": "tsx watch --env-file=.env src/index",
     "build": "tsc",
     "prod": "node --env-file=.env dist/index.js",
+    "postinstall": "prisma generate",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -28,12 +35,15 @@
     "eslint-config-prettier": "^10.1.8",
     "json-schema-to-ts": "^3.1.1",
     "prettier": "^3.8.4",
+    "prisma": "^6.16.3",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.61.1",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "vitest-mock-extended": "^3.1.0"
   },
   "dependencies": {
+    "@prisma/client": "^6.16.3",
     "fastify": "^5.8.5",
     "nanoid": "^5.1.11"
   }

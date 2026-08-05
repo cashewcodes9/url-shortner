@@ -1,5 +1,5 @@
 import type { RouteHandler } from "fastify";
-import { saveUrl } from "../services/storeUrl.js";
+import { urlRepository } from "../repositories/urlRepository.js";
 import type { EncodeReply } from "../schemas/encode.schema.js";
 
 interface EncodeBody {
@@ -23,7 +23,7 @@ export const encodeController: RouteHandler<{
     return res.code(400).send({ error: "The 'longUrl' field is not a valid URL." });
   }
 
-  const shortCode = await saveUrl(parsed.toString());
+  const shortCode = await urlRepository.save(parsed.toString());
 
   return res.code(201).send({
     shortUrl: `${req.protocol}://${req.host}/${shortCode}`,

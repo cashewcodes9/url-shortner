@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Mirrors the old in-memory Record<code, longUrl>. `code` is the primary key
+// directly since it's the only lookup key — a surrogate autoincrement id
+// would just add a second, unused index.
+model Url {
+  code      String   @id @db.VarChar(16)
+  longUrl   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@map("urls")
+}
